@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HackElite Portfolio</title>
+  <style>
+    :root {
+      --accent: #00d4ff;
+      --dark: #0a0a0a;
+      --light: #f3f3f3;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+      color: white;
+      scroll-behavior: smooth;
+    }
+
+    header {
+      background: rgba(10, 10, 10, 0.8);
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: bold;
+      color: var(--accent);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-size: 18px;
+      position: relative;
+    }
+
+    nav a::after {
+      content: "";
+      width: 0%;
+      height: 2px;
+      background: var(--accent);
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      transition: width 0.3s;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    section {
+      padding: 100px 20px 80px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      padding-top: 120px;
+      text-align: center;
+      background: url('https://images.unsplash.com/photo-1531496652237-d5a35b3bdbba') center/cover no-repeat;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    .hero-content h2 {
+      font-size: 48px;
+      color: var(--accent);
+      animation: fadeInDown 1s ease;
+    }
+
+    .hero-content p {
+      max-width: 700px;
+      margin-top: 20px;
+      font-size: 20px;
+      color: white;
+      animation: fadeInUp 1.5s ease;
+    }
+
+    .section-title {
+      font-size: 36px;
+      color: var(--accent);
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .section-subtext {
+      font-size: 18px;
+      color: #ccc;
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto 40px;
+      animation: fadeInUp 1s ease;
+    }
+
+    .team-grid, .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background: #1f1f1f;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+      animation: fadeInUp 1s ease;
+    }
+
+    .card h3 {
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .skill-bubble {
+      background: var(--accent);
+      padding: 12px 20px;
+      border-radius: 50px;
+      font-weight: bold;
+      text-align: center;
+      animation: fadeInUp 1s ease;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .contact-section p {
+      text-align: center;
+      margin: 10px 0;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="logo">HackElite</div>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#team">Team</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <h2>Welcome to Team HackElite</h2>
+      <p>We are a team of four passionate developers and designers solving real-world problems through innovation and technology.</p>
+    </div>
+  </section>
+
+  <section id="team" class="team-section">
+    <h2 class="section-title">Meet the Team</h2>
+    <p class="section-subtext">Our strength lies in collaboration. Every member brings a unique skill set that drives our vision forward.</p>
+    <div class="team-grid">
+      <div class="card"><h3>Vishnu</h3><p>Frontend Engineer – Expert in building interactive and responsive UI using React and Tailwind CSS.</p></div>
+      <div class="card"><h3>Vishal</h3><p>Backend Developer – Skilled in Node.js, Express, and crafting efficient server-side logic.</p></div>
+      <div class="card"><h3>Kishore</h3><p>UI/UX Designer – Creates seamless experiences and intuitive interfaces with Figma and Adobe XD.</p></div>
+      <div class="card"><h3>Divit</h3><p>DevOps Engineer – Deploys and maintains scalable apps using AWS, Docker, and CI/CD tools.</p></div>
+    </div>
+  </section>
+
+  <section id="skills" class="skills-section">
+    <h2 class="section-title">Our Stack</h2>
+    <p class="section-subtext">We build full-stack apps using reliable and scalable technologies tailored to each challenge.</p>
+    <div class="skills-grid">
+      <span class="skill-bubble">HTML</span>
+      <span class="skill-bubble">CSS / Tailwind</span>
+      <span class="skill-bubble">JavaScript</span>
+      <span class="skill-bubble">React</span>
+      <span class="skill-bubble">Node.js</span>
+      <span class="skill-bubble">MongoDB</span>
+      <span class="skill-bubble">Figma</span>
+      <span class="skill-bubble">Python</span>
+      <span class="skill-bubble">AWS</span>
+    </div>
+  </section>
+
+  <section id="contact" class="contact-section">
+    <h2 class="section-title">Contact Us</h2>
+    <p class="section-subtext">Want to collaborate or learn more about our work? Get in touch!</p>
+    <p>Email: <strong>hackelite.team@gmail.com</strong></p>
+    <p>LinkedIn: <a href="#">linkedin.com/in/hackelite</a></p>
+  </section>
+</body>
+
+</html>
